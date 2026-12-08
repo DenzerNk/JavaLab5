@@ -20,4 +20,8 @@ public class Jeans extends Pants {
         return "Jeans [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", fit=" + getFit() + ", washStyle=" + washStyle + "]";
     }
+    public String getDetails() {
+        return "Джинси [" + getName() + "]: фасон " + getFit() + ", обробка " + washStyle
+                + ", розмір " + getSize() + ", ціна " + getPrice();
+    }
 }

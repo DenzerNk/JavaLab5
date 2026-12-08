@@ -21,4 +21,8 @@ public class PoloShirt extends Shirts {
                 + ", color=" + getColor() + ", sleeveType=" + getSleeveType()
                 + ", collarStyle=" + collarStyle + "]";
     }
+    public String getDetails() {
+        return "Поло [" + getName() + "]: рукав " + getSleeveType() + ", комір " + collarStyle
+                + ", розмір " + getSize() + ", ціна " + getPrice();
+    }
 }

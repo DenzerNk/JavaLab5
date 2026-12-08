@@ -17,4 +17,7 @@ public class Pants extends Clothes {
         return "Pants [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", fit=" + fit + "]";
     }
+    public String getDetails() {
+        return "Штани [" + getName() + "]: фасон " + fit + ", розмір " + getSize() + ", ціна " + getPrice();
+    }
 }

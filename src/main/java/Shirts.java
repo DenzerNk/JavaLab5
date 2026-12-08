@@ -17,4 +17,7 @@ public class Shirts extends Clothes {
         return "Shirts [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", sleeveType=" + sleeveType + "]";
     }
+    public String getDetails() {
+        return "Сорочка/футболка [" + getName() + "]: рукав " + sleeveType + ", розмір " + getSize() + ", ціна " + getPrice();
+    }
 }

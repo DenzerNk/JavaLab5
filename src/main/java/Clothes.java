@@ -66,4 +66,7 @@ public class Clothes {
         if (size != clothes.size) return false;
         return color.equals(clothes.color);
     }
+    public String getDetails() {
+        return "Базовий одяг: " + name + " (" + size + ", " + color + ", " + price + ")";
+    }
 }

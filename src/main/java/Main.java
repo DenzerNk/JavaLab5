@@ -3,119 +3,104 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ArrayList<Clothes> wardrobe = new ArrayList<>();
+        ArrayList<Clothes> items = new ArrayList<>();
         boolean running = true;
         while (running) {
-            System.out.println("\nМеню");
-            System.out.println("1 Створити базовий об'єкт одягу (Clothes)");
-            System.out.println("2 Створити штани (Pants)");
-            System.out.println("3 Створити сорочку/футболку (Shirts)");
-            System.out.println("4 Вивести інформацію про всі об'єкти (поліморфізм)");
-            System.out.println("5 Створити копію останнього об'єкта");
-            System.out.println("6 Завершити роботу");
+            System.out.println("\nГоловне меню");
+            System.out.println("1 Створити новий об'єкт");
+            System.out.println("2 Вивести інформацію про всі об'єкти");
+            System.out.println("3 Завершити роботу програми");
             System.out.print("Оберіть дію: ");
-            String choice = scanner.nextLine();
+            String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1":
-                    try {
-                        System.out.print("Назва: ");
-                        String name = scanner.nextLine();
-                        System.out.print("Розмір (S, M, L, XL, XXL): ");
-                        Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase());
-                        System.out.print("Ціна: ");
-                        double price = Double.parseDouble(scanner.nextLine());
-                        System.out.print("Колір: ");
-                        String color = scanner.nextLine();
-                        Clothes newClothes = new Clothes(name, size, price, color);
-                        wardrobe.add(newClothes);
-                        System.out.println("Об'єкт Clothes успішно створено та додано");
-                    } catch (NumberFormatException e) {
-                        System.out.println("Ціна повинна бути числовим значенням");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println("Помилка валідації (можливо, невірний розмір): " + e.getMessage());
-                    } catch (Exception e) {
-                        System.out.println("Невідома помилка: " + e.getMessage());
-                    }
+                    createObjectMenu(scanner, items);
                     break;
                 case "2":
-                    try {
-                        System.out.print("Назва штанів: ");
-                        String name = scanner.nextLine();
-                        System.out.print("Розмір (S, M, L, XL, XXL): ");
-                        Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase());
-                        System.out.print("Ціна: ");
-                        double price = Double.parseDouble(scanner.nextLine());
-                        System.out.print("Колір: ");
-                        String color = scanner.nextLine();
-                        System.out.print("Фасон/крій (наприклад, Slim, Regular, Cargo): ");
-                        String fit = scanner.nextLine();
-                        Clothes pants = new Pants(name, size, price, color, fit);
-                        wardrobe.add(pants);
-                        System.out.println("Об'єкт Pants успішно створено та додано");
-                    } catch (NumberFormatException e) {
-                        System.out.println("Ціна повинна бути числовим значенням");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println("Помилка валідації: " + e.getMessage());
-                    } catch (Exception e) {
-                        System.out.println("Невідома помилка: " + e.getMessage());
+                    if (items.isEmpty()) {
+                        System.out.println("Колекція порожня. Спочатку створіть хоча б один об'єкт.");
+                    } else {
+                        System.out.println("\nУсі об'єкти з колекції ArrayList<Clothes>:");
+                        for (Clothes item : items) {
+                            System.out.println(item.getDetails());
+                        }
                     }
                     break;
                 case "3":
-                    try {
-                        System.out.print("Назва: ");
-                        String name = scanner.nextLine();
-                        System.out.print("Розмір (S, M, L, XL, XXL): ");
-                        Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase());
-                        System.out.print("Ціна: ");
-                        double price = Double.parseDouble(scanner.nextLine());
-                        System.out.print("Колір: ");
-                        String color = scanner.nextLine();
-                        System.out.print("Тип рукава (наприклад, Короткий, Довгий): ");
-                        String sleeveType = scanner.nextLine();
-                        Clothes shirt = new Shirts(name, size, price, color, sleeveType);
-                        wardrobe.add(shirt);
-                        System.out.println("Об'єкт Shirts успішно створено та додано");
-                    } catch (NumberFormatException e) {
-                        System.out.println("Ціна повинна бути числовим значенням");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println("Помилка валідації: " + e.getMessage());
-                    } catch (Exception e) {
-                        System.out.println("Невідома помилка: " + e.getMessage());
-                    }
-                    break;
-                case "4":
-                    if (wardrobe.isEmpty()) {
-                        System.out.println("Спочатку додайте об'єкти");
-                    } else {
-                        System.out.println("\nУсі об'єкти з колекції ArrayList<Clothes>:");
-                        for (Clothes item : wardrobe) {
-                            System.out.println(item.toString());
-                        }
-                    }
-                    break;
-                case "5":
-                    if (wardrobe.isEmpty()) {
-                        System.out.println("Немає об'єктів для копіювання. Спочатку створіть хоча б один");
-                    } else {
-                        try {
-                            Clothes lastItem = wardrobe.get(wardrobe.size() - 1);
-                            Clothes copiedItem = new Clothes(lastItem);
-                            wardrobe.add(copiedItem);
-                            System.out.println("Копію базових даних останнього об'єкта успішно створено!");
-                        } catch (Exception e) {
-                            System.out.println("Помилка при копіюванні: " + e.getMessage());
-                        }
-                    }
-                    break;
-                case "6":
                     running = false;
-                    System.out.println("Роботу завершено");
+                    System.out.println("Роботу програми завершено.");
                     break;
                 default:
-                    System.out.println("Некоректний вибір");
+                    System.out.println("Некоректний вибір. Оберіть 1, 2 або 3.");
                     break;
             }
         }
         scanner.close();
+    }
+    private static void createObjectMenu(Scanner scanner, ArrayList<Clothes> items) {
+        System.out.println("\nОберіть тип об'єкта для створення:");
+        System.out.println("1 Clothes (базовий об'єкт одягу)");
+        System.out.println("2 Pants (штани)");
+        System.out.println("3 Shirts (сорочка / футболка)");
+        System.out.println("4 Jeans (джинси, нащадок Pants)");
+        System.out.println("5 PoloShirt (поло, нащадок Shirts)");
+        System.out.println("0 Повернутися до головного меню без створення об'єкта");
+        System.out.print("Ваш вибір: ");
+        String typeChoice = scanner.nextLine().trim();
+        if ("0".equals(typeChoice)) {
+            System.out.println("Повернення до головного меню. Об'єкт не створено.");
+            return;
+        }
+        try {
+            System.out.print("Назва: ");
+            String name = scanner.nextLine();
+            System.out.print("Розмір (S, M, L, XL, XXL): ");
+            Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase());
+            System.out.print("Ціна: ");
+            double price = Double.parseDouble(scanner.nextLine());
+            System.out.print("Колір: ");
+            String color = scanner.nextLine();
+            Clothes createdItem;
+            switch (typeChoice) {
+                case "1":
+                    createdItem = new Clothes(name, size, price, color);
+                    break;
+                case "2":
+                    System.out.print("Фасон/крій (наприклад, Slim, Regular, Cargo): ");
+                    String fit = scanner.nextLine();
+                    createdItem = new Pants(name, size, price, color, fit);
+                    break;
+                case "3":
+                    System.out.print("Тип рукава (наприклад, Короткий, Довгий): ");
+                    String sleeveType = scanner.nextLine();
+                    createdItem = new Shirts(name, size, price, color, sleeveType);
+                    break;
+                case "4":
+                    System.out.print("Фасон/крій (наприклад, Slim, Regular): ");
+                    String jeansFit = scanner.nextLine();
+                    System.out.print("Стиль обробки (наприклад, Classic, Ripped, Dark Wash): ");
+                    String washStyle = scanner.nextLine();
+                    createdItem = new Jeans(name, size, price, color, jeansFit, washStyle);
+                    break;
+                case "5":
+                    System.out.print("Тип рукава (наприклад, Короткий, Довгий): ");
+                    String poloSleeve = scanner.nextLine();
+                    System.out.print("Тип коміра (наприклад, Класичний комір, На ґудзиках): ");
+                    String collarStyle = scanner.nextLine();
+                    createdItem = new PoloShirt(name, size, price, color, poloSleeve, collarStyle);
+                    break;
+                default:
+                    System.out.println("Невірний тип об'єкта. Повернення до головного меню.");
+                    return;
+            }
+            items.add(createdItem);
+            System.out.println("Об'єкт успішно створено та додано до колекції.");
+        } catch (NumberFormatException e) {
+            System.out.println("Помилка: ціна повинна бути числовим значенням.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка валідації: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Невідома помилка: " + e.getMessage());
+        }
     }
 }
