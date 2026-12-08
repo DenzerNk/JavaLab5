@@ -1,12 +1,10 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Clothes> wardrobe = new ArrayList<>();
         boolean running = true;
-        
         while (running) {
             System.out.println("\nМеню");
             System.out.println("1 Створити новий об'єкт");
@@ -20,9 +18,8 @@ public class Main {
                     try {
                         System.out.print("Назва: ");
                         String name = scanner.nextLine();
-                        // Підказка для введення Enum
                         System.out.print("Розмір (S, M, L, XL, XXL): ");
-                        Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase()); 
+                        Size size = Size.valueOf(scanner.nextLine().trim().toUpperCase());
                         System.out.print("Ціна: ");
                         double price = Double.parseDouble(scanner.nextLine());
                         System.out.print("Колір: ");
@@ -38,7 +35,6 @@ public class Main {
                     } catch (NumberFormatException e) {
                         System.out.println("Ціна повинна бути числовим значенням");
                     } catch (IllegalArgumentException e) {
-                        // Ця помилка зловить і неправильний розмір (enum), і наші валідації
                         System.out.println("Помилка валідації (можливо, невірний розмір): " + e.getMessage());
                     } catch (Exception e) {
                         System.out.println("Невідома помилка: " + e.getMessage());
@@ -48,8 +44,7 @@ public class Main {
                     if (wardrobe.isEmpty()) {
                         System.out.println("Спочатку додайте об'єкти");
                     } else {
-                        // Демонстрація статичного лічильника об'єктів
-                        System.out.println("\nУсі об'єкти (Всього об'єктів створено в пам'яті: " + Clothes.getObjectCount() + "):");
+                        System.out.println("\nУсі об'єкти:");
                         for (Clothes item : wardrobe) {
                             System.out.println(item.toString());
                         }
@@ -61,9 +56,9 @@ public class Main {
                     } else {
                         try {
                             Clothes lastItem = wardrobe.get(wardrobe.size() - 1);
-                            Clothes copiedItem = new Clothes(lastItem); // Виклик конструктора копіювання
+                            Clothes copiedItem = new Clothes(lastItem);
                             wardrobe.add(copiedItem);
-                            System.out.println("Копію успішно створено! Загальна кількість об'єктів тепер: " + Clothes.getObjectCount());
+                            System.out.println("Копію успішно створено!");
                         } catch (Exception e) {
                             System.out.println("Помилка при копіюванні: " + e.getMessage());
                         }

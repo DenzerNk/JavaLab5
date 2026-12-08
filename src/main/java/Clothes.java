@@ -3,15 +3,13 @@ public class Clothes {
     private Size size;
     private double price;
     private String color;
-    private Brand brand; // Додано 4 атрибута
-    private static int objectCount = 0;
+    private Brand brand;
     public Clothes(String name, Size size, double price, String color, Brand brand) {
         setName(name);
         setSize(size);
         setPrice(price);
         setColor(color);
         setBrand(brand);
-        objectCount++;
     }
     public Clothes(Clothes other) {
         if (other == null) {
@@ -22,46 +20,52 @@ public class Clothes {
         this.price = other.price;
         this.color = other.color;
         this.brand = new Brand(other.brand.getName(), other.brand.getCountry());
-        objectCount++;
     }
-    public static int getObjectCount() {
-        return objectCount;
+    public String getName() {
+        return name;
     }
-    public String getName() { return name; }
     public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Назва не може бути порожньою.");
         }
         this.name = name;
     }
-    public Size getSize() { return size; }
+    public Size getSize() {
+        return size;
+    }
     public void setSize(Size size) {
         if (size == null) {
             throw new IllegalArgumentException("Розмір не може бути порожнім.");
         }
         this.size = size;
     }
-    public double getPrice() { return price; }
+    public double getPrice() {
+        return price;
+    }
     public void setPrice(double price) {
         if (price <= 0) {
             throw new IllegalArgumentException("Ціна повинна бути більшою за нуль");
         }
         this.price = price;
     }
-    public String getColor() { return color; }
+    public String getColor() {
+        return color;
+    }
     public void setColor(String color) {
         if (color == null || color.trim().isEmpty()) {
             throw new IllegalArgumentException("Колір не може бути порожнім");
         }
         this.color = color;
     }
-    public Brand getBrand() { return brand; }
-public void setBrand(Brand brand) {
-    if (brand == null) {
-        throw new IllegalArgumentException("Бренд не може бути null.");
+    public Brand getBrand() {
+        return brand;
     }
-    this.brand = brand;
-}
+    public void setBrand(Brand brand) {
+        if (brand == null) {
+            throw new IllegalArgumentException("Бренд не може бути null.");
+        }
+        this.brand = brand;
+    }
     public String toString() {
         return "Clothes [name=" + name + ", size=" + size + ", price=" + price + ", color=" + color + ", brand=" + brand.toString() + "]";
     }
