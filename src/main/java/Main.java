@@ -24,12 +24,7 @@ public class Main {
                         double price = Double.parseDouble(scanner.nextLine());
                         System.out.print("Колір: ");
                         String color = scanner.nextLine();
-                        System.out.print("Назва бренду: ");
-                        String brandName = scanner.nextLine();
-                        System.out.print("Країна бренду: ");
-                        String brandCountry = scanner.nextLine();
-                        Brand brand = new Brand(brandName, brandCountry);
-                        Clothes newClothes = new Clothes(name, size, price, color, brand);
+                        Clothes newClothes = new Clothes(name, size, price, color);
                         wardrobe.add(newClothes);
                         System.out.println("Об'єкт успішно створено та додано");
                     } catch (NumberFormatException e) {
