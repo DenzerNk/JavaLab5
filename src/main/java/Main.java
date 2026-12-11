@@ -3,7 +3,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ArrayList<Clothes> items = new ArrayList<>();
+        ClothesStorage storage = new ClothesStorage();
+        ArrayList<Clothes> items = storage.loadFromFile("input.txt");
         boolean running = true;
         while (running) {
             System.out.println("\nГоловне меню");
@@ -27,9 +28,12 @@ public class Main {
                     }
                     break;
                 case "3":
+                    storage.saveToFile("input.txt", items);
+                    System.out.println("Дані збережено у файл input.txt.");
                     running = false;
                     System.out.println("Роботу програми завершено.");
                     break;
+
                 default:
                     System.out.println("Некоректний вибір. Оберіть 1, 2 або 3.");
                     break;
