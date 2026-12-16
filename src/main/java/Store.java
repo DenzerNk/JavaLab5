@@ -5,7 +5,7 @@ public class Store {
     private ArrayList<Integer> quantities;
     public Store(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Назва магазину не може бути порожньою.");
+            throw new IllegalArgumentException("Назва магазину не може бути порожньою");
         }
         this.name = name.trim();
         this.clothesList = new ArrayList<Clothes>();
@@ -16,10 +16,10 @@ public class Store {
     }
     public void addNewClothes(Clothes cl, int quantity) {
         if (cl == null) {
-            throw new IllegalArgumentException("Об'єкт одягу не може бути null.");
+            throw new IllegalArgumentException("Об'єкт одягу не може бути null");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Кількість товару повинна бути більшою за 0.");
+            throw new IllegalArgumentException("Кількість товару повинна бути більшою за 0");
         }
         int existingIndex = findMatchingIndex(cl);
         if (existingIndex >= 0) {
@@ -89,7 +89,7 @@ public class Store {
     }
     public void printAllWithQuantities() {
         if (clothesList.isEmpty()) {
-            System.out.println("У магазині \"" + name + "\" немає товарів.");
+            System.out.println("У магазині \"" + name + "\" немає товарів");
             return;
         }
         System.out.println("\nАсортимент магазину \"" + name + "\":");
@@ -101,7 +101,7 @@ public class Store {
     }
     public void printSearchResults(ArrayList<Clothes> matches, String criterion) {
         if (matches.isEmpty()) {
-            System.out.println("Жоден об'єкт не відповідає умовам пошуку (" + criterion + ").");
+            System.out.println("Жоден об'єкт не відповідає умовам пошуку (" + criterion + ")");
             return;
         }
         System.out.println("\nЗнайдені об'єкти (" + criterion + "):");
