@@ -4,49 +4,65 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ClothesStorage storage = new ClothesStorage();
-        ArrayList<Clothes> items = storage.loadFromFile("input.txt");
+        Store store = new Store("Магазин одягу");
+        ArrayList<Clothes> initialItems = storage.loadFromFile("input.txt");
+        populateStoreFromList(store, initialItems);
         boolean running = true;
         while (running) {
-            System.out.println("\nГоловне меню");
+            System.out.println("\nГоловне меню (" + store.getName() + ")");
             System.out.println("1 Пошук об'єкта");
             System.out.println("2 Створити новий об'єкт");
-            System.out.println("3 Вивести інформацію про всі об'єкти");
+            System.out.println("3 Вивести інформацію про всі об'єкти та їх кількість");
             System.out.println("4 Завершити роботу програми");
             System.out.print("Оберіть дію: ");
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1":
-                    searchMenu(scanner, items);
+                    searchMenu(scanner, store);
                     break;
                 case "2":
-                    createObjectMenu(scanner, items);
+                    createObjectMenu(scanner, store);
                     break;
                 case "3":
-                    if (items.isEmpty()) {
-                        System.out.println("Колекція порожня. Спочатку створіть хоча б один об'єкт.");
-                    } else {
-                        System.out.println("\nУсі об'єкти з колекції ArrayList<Clothes>:");
-                        for (Clothes item : items) {
-                            System.out.println(item.getDetails());
-                        }
-                    }
+                    store.printAllWithQuantities();
                     break;
                 case "4":
-                    storage.saveToFile("input.txt", items);
-                    System.out.println("Дані збережено у файл input.txt.");
+                    ArrayList<Clothes> currentItems = collectStoreItems(store);
+                    storage.saveToFile("input.txt", currentItems);
+                    System.out.println("Дані збережено у файл input.txt");
                     running = false;
-                    System.out.println("Роботу програми завершено.");
+                    System.out.println("Роботу програми завершено");
                     break;
                 default:
-                    System.out.println("Некоректний вибір. Оберіть 1, 2, 3 або 4.");
+                    System.out.println("Некоректний вибір. Оберіть 1, 2, 3 або 4");
                     break;
             }
         }
         scanner.close();
     }
-    private static void searchMenu(Scanner scanner, ArrayList<Clothes> items) {
-        if (items.isEmpty()) {
-            System.out.println("Колекція порожня. Пошук неможливий.");
+    private static void populateStoreFromList(Store store, ArrayList<Clothes> items) {
+        if (items == null || items.isEmpty()) {
+            return;
+        }
+        for (int i = 0; i < items.size(); i++) {
+            store.addNewClothes(items.get(i), 1);
+        }
+    }
+    private static ArrayList<Clothes> collectStoreItems(Store store) {
+        ArrayList<Clothes> result = new ArrayList<Clothes>();
+        int count = store.getTotalItemsCount();
+        for (int i = 0; i < count; i++) {
+            Clothes item = store.getClothesAt(i);
+            int qty = store.getQuantityAt(i);
+            for (int q = 0; q < qty; q++) {
+                result.add(item);
+            }
+        }
+        return result;
+    }
+    private static void searchMenu(Scanner scanner, Store store) {
+        if (store.getTotalItemsCount() == 0) {
+            System.out.println("Колекція порожня. Пошук неможливий");
             return;
         }
         boolean searching = true;
@@ -61,113 +77,81 @@ public class Main {
             String searchChoice = scanner.nextLine().trim();
             switch (searchChoice) {
                 case "1":
-                    searchByName(scanner, items);
+                    searchByName(scanner, store);
                     break;
-
                 case "2":
-                    searchByColor(scanner, items);
+                    searchByColor(scanner, store);
                     break;
-
                 case "3":
-                    searchBySize(scanner, items);
+                    searchBySize(scanner, store);
                     break;
-
                 case "4":
-                    searchByMaxPrice(scanner, items);
+                    searchByMaxPrice(scanner, store);
                     break;
-
                 case "0":
                     searching = false;
-                    System.out.println("Повернення до головного меню.");
+                    System.out.println("Повернення до головного меню");
                     break;
-
                 default:
-                    System.out.println("Некоректний вибір. Оберіть пункт від 0 до 4.");
+                    System.out.println("Оберіть пункт від 0 до 4");
                     break;
             }
         }
     }
-    private static void searchByName(Scanner scanner, ArrayList<Clothes> items) {
+    private static void searchByName(Scanner scanner, Store store) {
         System.out.print("Введіть назву або її частину: ");
-        String query = scanner.nextLine().trim().toLowerCase();
+        String query = scanner.nextLine().trim();
         if (query.isEmpty()) {
-            System.out.println("Пошуковий запит не може бути порожнім.");
+            System.out.println("Пошуковий запит не може бути порожнім");
             return;
         }
-        ArrayList<Clothes> matches = new ArrayList<>();
-        for (int i = 0; i < items.size(); i++) {
-            Clothes item = items.get(i);
-            if (item.getName().toLowerCase().contains(query)) {
-                matches.add(item);
-            }
-        }
-        printSearchResults(matches, "за заданою назвою");
+        ArrayList<Clothes> matches = store.searchByName(query);
+        store.printSearchResults(matches, "за заданою назвою");
     }
-    private static void searchByColor(Scanner scanner, ArrayList<Clothes> items) {
+    private static void searchByColor(Scanner scanner, Store store) {
         System.out.print("Введіть колір або його частину: ");
-        String query = scanner.nextLine().trim().toLowerCase();
+        String query = scanner.nextLine().trim();
         if (query.isEmpty()) {
-            System.out.println("Колір не може бути порожнім.");
+            System.out.println("Колір не може бути порожнім");
             return;
         }
-        ArrayList<Clothes> matches = new ArrayList<>();
-        for (int i = 0; i < items.size(); i++) {
-            Clothes item = items.get(i);
-            if (item.getColor().toLowerCase().contains(query)) {
-                matches.add(item);
-            }
-        }
-        printSearchResults(matches, "за заданим кольором");
+        ArrayList<Clothes> matches = store.searchByColor(query);
+        store.printSearchResults(matches, "за заданим кольором");
     }
-    private static void searchBySize(Scanner scanner, ArrayList<Clothes> items) {
+    private static void searchBySize(Scanner scanner, Store store) {
         System.out.print("Введіть розмір (S, M, L, XL, XXL): ");
         String sizeInput = scanner.nextLine().trim().toUpperCase();
         try {
             Size targetSize = Size.valueOf(sizeInput);
-            ArrayList<Clothes> matches = new ArrayList<>();
-            for (int i = 0; i < items.size(); i++) {
-                Clothes item = items.get(i);
-                if (item.getSize() == targetSize) {
-                    matches.add(item);
-                }
-            }
-            printSearchResults(matches, "за розміром " + targetSize);
+            ArrayList<Clothes> matches = store.searchBySize(targetSize);
+            store.printSearchResults(matches, "за розміром " + targetSize);
         } catch (IllegalArgumentException e) {
-            System.out.println("Некоректний розмір. Доступні значення: S, M, L, XL, XXL.");
+            System.out.println("Некоректний розмір. Доступні значення: S, M, L, XL, XXL");
         }
     }
-    private static void searchByMaxPrice(Scanner scanner, ArrayList<Clothes> items) {
+    private static void searchByMaxPrice(Scanner scanner, Store store) {
         System.out.print("Введіть максимальну ціну: ");
         String priceInput = scanner.nextLine().trim();
         try {
             double maxPrice = Double.parseDouble(priceInput);
             if (maxPrice < 0) {
-                System.out.println("Ціна не може бути від'ємною.");
+                System.out.println("Ціна не може бути від'ємною");
                 return;
             }
-            ArrayList<Clothes> matches = new ArrayList<>();
-            for (int i = 0; i < items.size(); i++) {
-                Clothes item = items.get(i);
+            ArrayList<Clothes> matches = new ArrayList<Clothes>();
+            int count = store.getTotalItemsCount();
+            for (int i = 0; i < count; i++) {
+                Clothes item = store.getClothesAt(i);
                 if (item.getPrice() <= maxPrice) {
                     matches.add(item);
                 }
             }
-            printSearchResults(matches, "з ціною не вище " + maxPrice);
+            store.printSearchResults(matches, "з ціною не вище " + maxPrice);
         } catch (NumberFormatException e) {
-            System.out.println("Помилка: введіть коректне числове значення ціни.");
+            System.out.println("Помилка: введіть коректне числове значення ціни");
         }
     }
-    private static void printSearchResults(ArrayList<Clothes> matches, String criterionDescription) {
-        if (matches.isEmpty()) {
-            System.out.println("Жоден об'єкт не відповідає умовам пошуку (" + criterionDescription + ").");
-            return;
-        }
-        System.out.println("\nЗнайдені об'єкти (" + criterionDescription + "):");
-        for (int i = 0; i < matches.size(); i++) {
-            System.out.println(matches.get(i).getDetails());
-        }
-    }
-    private static void createObjectMenu(Scanner scanner, ArrayList<Clothes> items) {
+    private static void createObjectMenu(Scanner scanner, Store store) {
         System.out.println("\nОберіть тип об'єкта для створення:");
         System.out.println("1 Clothes (базовий об'єкт одягу)");
         System.out.println("2 Pants (штани)");
@@ -178,7 +162,7 @@ public class Main {
         System.out.print("Ваш вибір: ");
         String typeChoice = scanner.nextLine().trim();
         if ("0".equals(typeChoice)) {
-            System.out.println("Повернення до головного меню. Об'єкт не створено.");
+            System.out.println("Повернення до головного меню. Об'єкт не створено");
             return;
         }
         try {
@@ -190,6 +174,8 @@ public class Main {
             double price = Double.parseDouble(scanner.nextLine());
             System.out.print("Колір: ");
             String color = scanner.nextLine();
+            System.out.print("Кількість: ");
+            int quantity = Integer.parseInt(scanner.nextLine().trim());
             Clothes createdItem;
             switch (typeChoice) {
                 case "1":
@@ -220,13 +206,13 @@ public class Main {
                     createdItem = new PoloShirt(name, size, price, color, poloSleeve, collarStyle);
                     break;
                 default:
-                    System.out.println("Невірний тип об'єкта. Повернення до головного меню.");
+                    System.out.println("Невірний тип об'єкта. Повернення до головного меню");
                     return;
             }
-            items.add(createdItem);
-            System.out.println("Об'єкт успішно створено та додано до колекції.");
+            store.addNewClothes(createdItem, quantity);
+            System.out.println("Об'єкт успішно оброблено в Store (додано або оновлено кількість)");
         } catch (NumberFormatException e) {
-            System.out.println("Помилка: ціна повинна бути числовим значенням.");
+            System.out.println("Помилка: ціна або кількість повинні бути числовим значенням");
         } catch (IllegalArgumentException e) {
             System.out.println("Помилка валідації: " + e.getMessage());
         } catch (Exception e) {
