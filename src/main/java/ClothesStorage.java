@@ -39,7 +39,6 @@ public class ClothesStorage {
         } catch (IOException e) {
             System.out.println("Помилка читання файлу " + filePath + ": " + e.getMessage());
         }
-
         return loadedItems;
     }
     public void saveToFile(String filePath, ArrayList<Clothes> items) {
@@ -64,12 +63,7 @@ public class ClothesStorage {
         Size size = Size.valueOf(parts[2].trim().toUpperCase());
         double price = Double.parseDouble(parts[3].trim());
         String color = parts[4].trim();
-        if ("CLOTHES".equals(type)) {
-            if (parts.length != 5) {
-                throw new IllegalArgumentException("очікується 5 полів для CLOTHES");
-            }
-            return new Clothes(name, size, price, color);
-        } else if ("PANTS".equals(type)) {
+        if ("PANTS".equals(type)) {
             if (parts.length != 6) {
                 throw new IllegalArgumentException("очікується 6 полів для PANTS");
             }
@@ -96,7 +90,7 @@ public class ClothesStorage {
             String collarStyle = parts[6].trim();
             return new PoloShirt(name, size, price, color, sleeveType, collarStyle);
         } else {
-            throw new IllegalArgumentException("невідомий тип об'єкта: " + type);
+            throw new IllegalArgumentException("непідтримуваний або невідомий тип об'єкта: " + type);
         }
     }
     private String formatItem(Clothes item) {
@@ -119,8 +113,7 @@ public class ClothesStorage {
             return "SHIRTS" + SEP + shirts.getName() + SEP + shirts.getSize() + SEP
                     + shirts.getPrice() + SEP + shirts.getColor() + SEP + shirts.getSleeveType();
         } else {
-            return "CLOTHES" + SEP + item.getName() + SEP + item.getSize() + SEP
-                    + item.getPrice() + SEP + item.getColor();
+            throw new IllegalArgumentException("Невідомий підклас Clothes: " + item.getClass().getName());
         }
     }
 }

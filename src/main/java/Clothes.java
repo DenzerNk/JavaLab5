@@ -1,4 +1,5 @@
-public class Clothes {
+import java.util.Objects;
+public abstract class Clothes implements Comparable<Clothes> {
     private String name;
     private Size size;
     private double price;
@@ -54,6 +55,28 @@ public class Clothes {
         }
         this.color = color;
     }
+    public int compareTo(Clothes other) {
+        if (other == null) {
+            return 1;
+        }
+        int byName = this.name.compareToIgnoreCase(other.name);
+        if (byName != 0) {
+            return byName;
+        }
+        int byPrice = Double.compare(this.price, other.price);
+        if (byPrice != 0) {
+            return byPrice;
+        }
+        int bySize = this.size.compareTo(other.size);
+        if (bySize != 0) {
+            return bySize;
+        }
+        int byColor = this.color.compareToIgnoreCase(other.color);
+        if (byColor != 0) {
+            return byColor;
+        }
+        return this.getClass().getName().compareTo(other.getClass().getName());
+    }
     public String toString() {
         return "Clothes [name=" + name + ", size=" + size + ", price=" + price + ", color=" + color + "]";
     }
@@ -65,6 +88,9 @@ public class Clothes {
         if (!name.equals(clothes.name)) return false;
         if (size != clothes.size) return false;
         return color.equals(clothes.color);
+    }
+    public int hashCode() {
+        return Objects.hash(name, size, price, color, getClass());
     }
     public String getDetails() {
         return "Базовий одяг: " + name + " (" + size + ", " + color + ", " + price + ")";

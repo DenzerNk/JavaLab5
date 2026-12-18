@@ -8,7 +8,7 @@ public class ClothesSearchTest {
         ArrayList<Clothes> items = new ArrayList<>();
         items.add(new Jeans("Джинси Slim", Size.M, 1200.0, "Синій", "Slim", "Dark Wash"));
         items.add(new PoloShirt("Поло Classic", Size.L, 900.0, "Білий", "Короткий", "На ґудзиках"));
-        items.add(new Clothes("Куртка", Size.M, 2500.0, "Чорний"));
+        items.add(new Pants("Куртка", Size.M, 2500.0, "Чорний", "Regular"));
         int initialSize = items.size();
         ArrayList<Clothes> sizeMatches = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {

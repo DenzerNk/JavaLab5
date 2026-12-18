@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
@@ -13,7 +14,8 @@ public class Main {
             System.out.println("1 Пошук об'єкта");
             System.out.println("2 Створити новий об'єкт");
             System.out.println("3 Вивести інформацію про всі об'єкти та їх кількість");
-            System.out.println("4 Завершити роботу програми");
+            System.out.println("4 Вивести відсортовану інформацію про всі об'єкти");
+            System.out.println("5 Завершити роботу програми");
             System.out.print("Оберіть дію: ");
             String choice = scanner.nextLine().trim();
             switch (choice) {
@@ -27,6 +29,9 @@ public class Main {
                     store.printAllWithQuantities();
                     break;
                 case "4":
+                    printSortedClothes(store);
+                    break;
+                case "5":
                     ArrayList<Clothes> currentItems = collectStoreItems(store);
                     storage.saveToFile("input.txt", currentItems);
                     System.out.println("Дані збережено у файл input.txt");
@@ -34,11 +39,28 @@ public class Main {
                     System.out.println("Роботу програми завершено");
                     break;
                 default:
-                    System.out.println("Некоректний вибір. Оберіть 1, 2, 3 або 4");
+                    System.out.println("Некоректний вибір. Оберіть 1, 2, 3, 4 або 5");
                     break;
             }
         }
         scanner.close();
+    }
+    private static void printSortedClothes(Store store) {
+        int count = store.getTotalItemsCount();
+        if (count == 0) {
+            System.out.println("Колекція порожня. Немає об'єктів для сортування.");
+            return;
+        }
+        ArrayList<Clothes> sortedItems = new ArrayList<Clothes>();
+        for (int i = 0; i < count; i++) {
+            sortedItems.add(store.getClothesAt(i));
+        }
+        Collections.sort(sortedItems);
+        System.out.println("\nВідсортований список об'єктів:");
+        for (int i = 0; i < sortedItems.size(); i++) {
+            Clothes item = sortedItems.get(i);
+            System.out.println((i + 1) + ". " + item.getDetails());
+        }
     }
     private static void populateStoreFromList(Store store, ArrayList<Clothes> items) {
         if (items == null || items.isEmpty()) {
@@ -153,11 +175,10 @@ public class Main {
     }
     private static void createObjectMenu(Scanner scanner, Store store) {
         System.out.println("\nОберіть тип об'єкта для створення:");
-        System.out.println("1 Clothes (базовий об'єкт одягу)");
-        System.out.println("2 Pants (штани)");
-        System.out.println("3 Shirts (сорочка / футболка)");
-        System.out.println("4 Jeans (джинси, нащадок Pants)");
-        System.out.println("5 PoloShirt (поло, нащадок Shirts)");
+        System.out.println("1 Pants (штани)");
+        System.out.println("2 Shirts (сорочка / футболка)");
+        System.out.println("3 Jeans (джинси, нащадок Pants)");
+        System.out.println("4 PoloShirt (поло, нащадок Shirts)");
         System.out.println("0 Повернутися до головного меню без створення об'єкта");
         System.out.print("Ваш вибір: ");
         String typeChoice = scanner.nextLine().trim();
@@ -179,26 +200,23 @@ public class Main {
             Clothes createdItem;
             switch (typeChoice) {
                 case "1":
-                    createdItem = new Clothes(name, size, price, color);
-                    break;
-                case "2":
                     System.out.print("Фасон/крій (наприклад, Slim, Regular, Cargo): ");
                     String fit = scanner.nextLine();
                     createdItem = new Pants(name, size, price, color, fit);
                     break;
-                case "3":
+                case "2":
                     System.out.print("Тип рукава (наприклад, Короткий, Довгий): ");
                     String sleeveType = scanner.nextLine();
                     createdItem = new Shirts(name, size, price, color, sleeveType);
                     break;
-                case "4":
+                case "3":
                     System.out.print("Фасон/крій (наприклад, Slim, Regular): ");
                     String jeansFit = scanner.nextLine();
                     System.out.print("Стиль обробки (наприклад, Classic, Ripped, Dark Wash): ");
                     String washStyle = scanner.nextLine();
                     createdItem = new Jeans(name, size, price, color, jeansFit, washStyle);
                     break;
-                case "5":
+                case "4":
                     System.out.print("Тип рукава (наприклад, Короткий, Довгий): ");
                     String poloSleeve = scanner.nextLine();
                     System.out.print("Тип коміра (наприклад, Класичний комір, На ґудзиках): ");
