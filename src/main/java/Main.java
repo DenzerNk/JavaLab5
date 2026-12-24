@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
@@ -35,7 +36,7 @@ public class Main {
                     store.printAllWithQuantities();
                     break;
                 case "4":
-                    printSortedClothes(store);
+                    printSortedClothes(scanner, store);
                     break;
                 case "5":
                     ArrayList<Clothes> currentItems = collectStoreItems(store);
@@ -67,17 +68,63 @@ public class Main {
             return null;
         }
     }
-    private static void printSortedClothes(Store store) {
+    private static void printSortedClothes(Scanner scanner, Store store) {
         int count = store.getTotalItemsCount();
         if (count == 0) {
             System.out.println("Колекція порожня. Немає об'єктів для сортування.");
+            return;
+        }
+        System.out.println("\nОберіть критерій сортування:");
+        System.out.println("1. Сортувати за ціною (від дешевого до дорогого)");
+        System.out.println("2. Сортувати за назвою (А-Я, без регістру)");
+        System.out.println("3. Сортувати за розміром (від меншого до більшого)");
+        System.out.println("0. Повернутися в головне меню");
+        System.out.print("Ваш вибір: ");
+        String sortChoice = scanner.nextLine().trim();
+        if ("0".equals(sortChoice)) {
+            System.out.println("Повернення до головного меню без сортування.");
+            return;
+        }
+        Comparator<Clothes> comparator = null;
+        if ("1".equals(sortChoice)) {
+            comparator = new Comparator<Clothes>() {
+                public int compare(Clothes o1, Clothes o2) {
+                    int byPrice = Double.compare(o1.getPrice(), o2.getPrice());
+                    if (byPrice != 0) {
+                        return byPrice;
+                    }
+                    return o1.compareTo(o2);
+                }
+            };
+        } else if ("2".equals(sortChoice)) {
+            comparator = new Comparator<Clothes>() {
+                public int compare(Clothes o1, Clothes o2) {
+                    int byName = o1.getName().compareToIgnoreCase(o2.getName());
+                    if (byName != 0) {
+                        return byName;
+                    }
+                    return o1.compareTo(o2);
+                }
+            };
+        } else if ("3".equals(sortChoice)) {
+            comparator = new Comparator<Clothes>() {
+                public int compare(Clothes o1, Clothes o2) {
+                    int bySize = o1.getSize().compareTo(o2.getSize());
+                    if (bySize != 0) {
+                        return bySize;
+                    }
+                    return o1.compareTo(o2);
+                }
+            };
+        } else {
+            System.out.println("Некоректний вибір критерію. Повернення до головного меню.");
             return;
         }
         ArrayList<Clothes> sortedItems = new ArrayList<Clothes>();
         for (int i = 0; i < count; i++) {
             sortedItems.add(store.getClothesAt(i));
         }
-        Collections.sort(sortedItems);
+        Collections.sort(sortedItems, comparator);
         System.out.println("\nВідсортований список об'єктів:");
         for (int i = 0; i < sortedItems.size(); i++) {
             Clothes item = sortedItems.get(i);
