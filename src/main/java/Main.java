@@ -87,34 +87,28 @@ public class Main {
         }
         Comparator<Clothes> comparator = null;
         if ("1".equals(sortChoice)) {
-            comparator = new Comparator<Clothes>() {
-                public int compare(Clothes o1, Clothes o2) {
-                    int byPrice = Double.compare(o1.getPrice(), o2.getPrice());
-                    if (byPrice != 0) {
-                        return byPrice;
-                    }
-                    return o1.compareTo(o2);
+            comparator = (o1, o2) -> {
+                int byPrice = Double.compare(o1.getPrice(), o2.getPrice());
+                if (byPrice != 0) {
+                    return byPrice;
                 }
+                return o1.compareTo(o2);
             };
         } else if ("2".equals(sortChoice)) {
-            comparator = new Comparator<Clothes>() {
-                public int compare(Clothes o1, Clothes o2) {
-                    int byName = o1.getName().compareToIgnoreCase(o2.getName());
-                    if (byName != 0) {
-                        return byName;
-                    }
-                    return o1.compareTo(o2);
+            comparator = (o1, o2) -> {
+                int byName = o1.getName().compareToIgnoreCase(o2.getName());
+                if (byName != 0) {
+                    return byName;
                 }
+                return o1.compareTo(o2);
             };
         } else if ("3".equals(sortChoice)) {
-            comparator = new Comparator<Clothes>() {
-                public int compare(Clothes o1, Clothes o2) {
-                    int bySize = o1.getSize().compareTo(o2.getSize());
-                    if (bySize != 0) {
-                        return bySize;
-                    }
-                    return o1.compareTo(o2);
+            comparator = (o1, o2) -> {
+                int bySize = o1.getSize().compareTo(o2.getSize());
+                if (bySize != 0) {
+                    return bySize;
                 }
+                return o1.compareTo(o2);
             };
         } else {
             System.out.println("Некоректний вибір критерію. Повернення до головного меню.");
