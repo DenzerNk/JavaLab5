@@ -57,7 +57,7 @@ public abstract class Clothes implements Comparable<Clothes> {
     }
     public int compareTo(Clothes other) {
         if (other == null) {
-            return 1;
+            throw new NullPointerException("Неможливо порівняти об'єкт з null");
         }
         int byName = this.name.compareToIgnoreCase(other.name);
         if (byName != 0) {
@@ -85,12 +85,12 @@ public abstract class Clothes implements Comparable<Clothes> {
         if (obj == null || getClass() != obj.getClass()) return false;
         Clothes clothes = (Clothes) obj;
         if (Double.compare(clothes.price, price) != 0) return false;
-        if (!name.equals(clothes.name)) return false;
+        if (!name.equalsIgnoreCase(clothes.name)) return false;
         if (size != clothes.size) return false;
-        return color.equals(clothes.color);
+        return color.equalsIgnoreCase(clothes.color);
     }
     public int hashCode() {
-        return Objects.hash(name, size, price, color, getClass());
+        return Objects.hash(name.toLowerCase(), size, price, color.toLowerCase(), getClass());
     }
     public String getDetails() {
         return "Базовий одяг: " + name + " (" + size + ", " + color + ", " + price + ")";

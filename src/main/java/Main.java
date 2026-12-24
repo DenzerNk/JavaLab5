@@ -1,8 +1,14 @@
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
+        String configPath = "db.properties";
+        if (args != null && args.length > 0 && args[0] != null && !args[0].trim().isEmpty()) {
+            configPath = args[0].trim();
+        }
+        DatabaseManager dbManager = initDatabaseManager(configPath);
         Scanner scanner = new Scanner(System.in);
         ClothesStorage storage = new ClothesStorage();
         Store store = new Store("Магазин одягу");
@@ -23,7 +29,7 @@ public class Main {
                     searchMenu(scanner, store);
                     break;
                 case "2":
-                    createObjectMenu(scanner, store);
+                    createObjectMenu(scanner, store, dbManager);
                     break;
                 case "3":
                     store.printAllWithQuantities();
@@ -45,6 +51,22 @@ public class Main {
         }
         scanner.close();
     }
+    private static DatabaseManager initDatabaseManager(String configPath) {
+        if (configPath == null || configPath.trim().isEmpty()) {
+            System.out.println("Увага: шлях до конфігу БД не задано. Збереження у БД вимкнено.");
+            return null;
+        }
+        try {
+            System.out.println("Ініціалізація DatabaseManager з файлу: " + configPath.trim());
+            return new DatabaseManager(configPath.trim());
+        } catch (IOException e) {
+            System.out.println("Помилка читання конфігурації БД: " + e.getMessage());
+            return null;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Некоректна конфігурація БД: " + e.getMessage());
+            return null;
+        }
+    }
     private static void printSortedClothes(Store store) {
         int count = store.getTotalItemsCount();
         if (count == 0) {
@@ -59,7 +81,14 @@ public class Main {
         System.out.println("\nВідсортований список об'єктів:");
         for (int i = 0; i < sortedItems.size(); i++) {
             Clothes item = sortedItems.get(i);
-            System.out.println((i + 1) + ". " + item.getDetails());
+            int quantity = 0;
+            for (int j = 0; j < count; j++) {
+                if (store.getClothesAt(j).equals(item)) {
+                    quantity = store.getQuantityAt(j);
+                    break;
+                }
+            }
+            System.out.println((i + 1) + ". " + item.getDetails() + " | Кількість: " + quantity);
         }
     }
     private static void populateStoreFromList(Store store, ArrayList<Clothes> items) {
@@ -173,7 +202,7 @@ public class Main {
             System.out.println("Помилка: введіть коректне числове значення ціни");
         }
     }
-    private static void createObjectMenu(Scanner scanner, Store store) {
+    private static void createObjectMenu(Scanner scanner, Store store, DatabaseManager dbManager) {
         System.out.println("\nОберіть тип об'єкта для створення:");
         System.out.println("1 Pants (штани)");
         System.out.println("2 Shirts (сорочка / футболка)");
@@ -229,6 +258,12 @@ public class Main {
             }
             store.addNewClothes(createdItem, quantity);
             System.out.println("Об'єкт успішно оброблено в Store (додано або оновлено кількість)");
+            if (dbManager != null) {
+                System.out.println("Збереження об'єкта у базу даних...");
+                dbManager.insertClothes(createdItem);
+            } else {
+                System.out.println("Увага: DatabaseManager не ініціалізовано, запис у БД пропущено.");
+            }
         } catch (NumberFormatException e) {
             System.out.println("Помилка: ціна або кількість повинні бути числовим значенням");
         } catch (IllegalArgumentException e) {
