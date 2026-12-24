@@ -14,10 +14,11 @@ public class Pants extends Clothes {
         this.fit = fit;
     }
     public String toString() {
-        return "Pants [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
+        return "Pants [uuid=" + getUuid() + ", name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", fit=" + fit + "]";
     }
     public String getDetails() {
-        return "Штани [" + getName() + "]: фасон " + fit + ", розмір " + getSize() + ", ціна " + getPrice();
+        return "Штани [" + getName() + "]: фасон " + fit + ", розмір " + getSize() + ", ціна " + getPrice()
+                + " | UUID: " + getUuid();
     }
 }

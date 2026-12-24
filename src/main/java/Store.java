@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.UUID;
 public class Store {
     private String name;
     private ArrayList<Clothes> clothesList;
@@ -86,6 +87,18 @@ public class Store {
             }
         }
         return result;
+    }
+    public Clothes findByUuid(UUID targetUuid) {
+        if (targetUuid == null) {
+            return null;
+        }
+        for (int i = 0; i < clothesList.size(); i++) {
+            Clothes item = clothesList.get(i);
+            if (targetUuid.equals(item.getUuid())) {
+                return item;
+            }
+        }
+        return null;
     }
     public void printAllWithQuantities() {
         if (clothesList.isEmpty()) {

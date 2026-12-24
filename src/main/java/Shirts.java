@@ -14,10 +14,11 @@ public class Shirts extends Clothes {
         this.sleeveType = sleeveType;
     }
     public String toString() {
-        return "Shirts [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
+        return "Shirts [uuid=" + getUuid() + ", name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", sleeveType=" + sleeveType + "]";
     }
     public String getDetails() {
-        return "Сорочка/футболка [" + getName() + "]: рукав " + sleeveType + ", розмір " + getSize() + ", ціна " + getPrice();
+        return "Сорочка/футболка [" + getName() + "]: рукав " + sleeveType + ", розмір " + getSize() + ", ціна " + getPrice()
+                + " | UUID: " + getUuid();
     }
 }

@@ -17,11 +17,11 @@ public class Jeans extends Pants {
         return "Прати виворітною стороною у холодній воді (" + washStyle + ")";
     }
     public String toString() {
-        return "Jeans [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
+        return "Jeans [uuid=" + getUuid() + ", name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", fit=" + getFit() + ", washStyle=" + washStyle + "]";
     }
     public String getDetails() {
         return "Джинси [" + getName() + "]: фасон " + getFit() + ", обробка " + washStyle
-                + ", розмір " + getSize() + ", ціна " + getPrice();
+                + ", розмір " + getSize() + ", ціна " + getPrice() + " | UUID: " + getUuid();
     }
 }

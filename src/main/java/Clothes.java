@@ -1,10 +1,13 @@
 import java.util.Objects;
-public abstract class Clothes implements Comparable<Clothes> {
+import java.util.UUID;
+public abstract class Clothes implements Comparable<Clothes>, Identifiable {
+    private final UUID uuid;
     private String name;
     private Size size;
     private double price;
     private String color;
     public Clothes(String name, Size size, double price, String color) {
+        this.uuid = UUID.randomUUID();
         setName(name);
         setSize(size);
         setPrice(price);
@@ -14,10 +17,14 @@ public abstract class Clothes implements Comparable<Clothes> {
         if (other == null) {
             throw new IllegalArgumentException("Об'єкт для копіювання не може бути null");
         }
+        this.uuid = other.uuid;
         this.name = other.name;
         this.size = other.size;
         this.price = other.price;
         this.color = other.color;
+    }
+    public UUID getUuid() {
+        return uuid;
     }
     public String getName() {
         return name;
@@ -77,8 +84,11 @@ public abstract class Clothes implements Comparable<Clothes> {
         }
         return this.getClass().getName().compareTo(other.getClass().getName());
     }
+    public String getShortSummary() {
+        return getClass().getSimpleName() + ": " + name + " | UUID: " + uuid;
+    }
     public String toString() {
-        return "Clothes [name=" + name + ", size=" + size + ", price=" + price + ", color=" + color + "]";
+        return "Clothes [uuid=" + uuid + ", name=" + name + ", size=" + size + ", price=" + price + ", color=" + color + "]";
     }
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -93,6 +103,6 @@ public abstract class Clothes implements Comparable<Clothes> {
         return Objects.hash(name.toLowerCase(), size, price, color.toLowerCase(), getClass());
     }
     public String getDetails() {
-        return "Базовий одяг: " + name + " (" + size + ", " + color + ", " + price + ")";
+        return "Базовий одяг: " + name + " (" + size + ", " + color + ", " + price + ") | UUID: " + uuid;
     }
 }

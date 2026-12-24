@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Scanner;
+import java.util.UUID;
 public class Main {
     public static void main(String[] args) {
         String configPath = "db.properties";
@@ -164,6 +165,7 @@ public class Main {
             System.out.println("2 Пошук за кольором");
             System.out.println("3 Пошук за розміром (S, M, L, XL, XXL)");
             System.out.println("4 Пошук за максимальною ціною");
+            System.out.println("5 Пошук за UUID");
             System.out.println("0 Повернутися до головного меню");
             System.out.print("Оберіть критерій пошуку: ");
             String searchChoice = scanner.nextLine().trim();
@@ -180,12 +182,15 @@ public class Main {
                 case "4":
                     searchByMaxPrice(scanner, store);
                     break;
+                case "5":
+                    searchByUuid(scanner, store);
+                    break;
                 case "0":
                     searching = false;
                     System.out.println("Повернення до головного меню");
                     break;
                 default:
-                    System.out.println("Оберіть пункт від 0 до 4");
+                    System.out.println("Оберіть пункт від 0 до 5");
                     break;
             }
         }
@@ -241,6 +246,27 @@ public class Main {
             store.printSearchResults(matches, "з ціною не вище " + maxPrice);
         } catch (NumberFormatException e) {
             System.out.println("Помилка: введіть коректне числове значення ціни");
+        }
+    }
+    private static void searchByUuid(Scanner scanner, Store store) {
+        System.out.print("Введіть UUID: ");
+        String rawUuid = scanner.nextLine().trim();
+        if (rawUuid.isEmpty()) {
+            System.out.println("UUID не може бути порожнім");
+            return;
+        }
+        try {
+            UUID targetUuid = UUID.fromString(rawUuid);
+            Clothes found = store.findByUuid(targetUuid);
+            if (found == null) {
+                System.out.println("Об'єкт з UUID " + targetUuid + " не знайдено.");
+                return;
+            }
+            ArrayList<Clothes> matches = new ArrayList<Clothes>();
+            matches.add(found);
+            store.printSearchResults(matches, "за UUID " + targetUuid);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Некоректний формат UUID.");
         }
     }
     private static void createObjectMenu(Scanner scanner, Store store, DatabaseManager dbManager) {

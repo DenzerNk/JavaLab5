@@ -17,12 +17,12 @@ public class PoloShirt extends Shirts {
         return "Поло з коміром типу: " + collarStyle;
     }
     public String toString() {
-        return "PoloShirt [name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
+        return "PoloShirt [uuid=" + getUuid() + ", name=" + getName() + ", size=" + getSize() + ", price=" + getPrice()
                 + ", color=" + getColor() + ", sleeveType=" + getSleeveType()
                 + ", collarStyle=" + collarStyle + "]";
     }
     public String getDetails() {
         return "Поло [" + getName() + "]: рукав " + getSleeveType() + ", комір " + collarStyle
-                + ", розмір " + getSize() + ", ціна " + getPrice();
+                + ", розмір " + getSize() + ", ціна " + getPrice() + " | UUID: " + getUuid();
     }
 }
