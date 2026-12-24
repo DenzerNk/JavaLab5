@@ -100,6 +100,39 @@ public class Store {
         }
         return null;
     }
+    public boolean update(Clothes existingObject, Clothes newObject) {
+        if (existingObject == null || newObject == null || clothesList.isEmpty()) {
+            return false;
+        }
+        int index = findObjectIndex(existingObject);
+        if (index < 0) {
+            return false;
+        }
+        clothesList.set(index, newObject);
+        return true;
+    }
+    public boolean delete(Clothes existingObject) {
+        if (existingObject == null || clothesList.isEmpty()) {
+            return false;
+        }
+        int index = findObjectIndex(existingObject);
+        if (index < 0) {
+            return false;
+        }
+        clothesList.remove(index);
+        quantities.remove(index);
+        return true;
+    }
+    private int findObjectIndex(Clothes target) {
+        for (int i = 0; i < clothesList.size(); i++) {
+            Clothes current = clothesList.get(i);
+            boolean sameUuid = current.getUuid() != null && current.getUuid().equals(target.getUuid());
+            if (current.equals(target) || sameUuid) {
+                return i;
+            }
+        }
+        return -1;
+    }
     public void printAllWithQuantities() {
         if (clothesList.isEmpty()) {
             System.out.println("У магазині \"" + name + "\" немає товарів");

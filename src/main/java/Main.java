@@ -21,9 +21,11 @@ public class Main {
             System.out.println("\nГоловне меню (" + store.getName() + ")");
             System.out.println("1 Пошук об'єкта");
             System.out.println("2 Створити новий об'єкт");
-            System.out.println("3 Вивести інформацію про всі об'єкти та їх кількість");
-            System.out.println("4 Вивести відсортовану інформацію про всі об'єкти");
-            System.out.println("5 Завершити роботу програми");
+            System.out.println("3 Модифікувати об'єкт");
+            System.out.println("4 Видалити об'єкт");
+            System.out.println("5 Вивести інформацію про всі об'єкти та їх кількість");
+            System.out.println("6 Вивести відсортовану інформацію про всі об'єкти");
+            System.out.println("7 Завершити роботу програми");
             System.out.print("Оберіть дію: ");
             String choice = scanner.nextLine().trim();
             switch (choice) {
@@ -34,12 +36,18 @@ public class Main {
                     createObjectMenu(scanner, store, dbManager);
                     break;
                 case "3":
-                    store.printAllWithQuantities();
+                    updateObjectMenu(scanner, store);
                     break;
                 case "4":
-                    printSortedClothes(scanner, store);
+                    deleteObjectMenu(scanner, store);
                     break;
                 case "5":
+                    store.printAllWithQuantities();
+                    break;
+                case "6":
+                    printSortedClothes(scanner, store);
+                    break;
+                case "7":
                     ArrayList<Clothes> currentItems = collectStoreItems(store);
                     storage.saveToFile("input.txt", currentItems);
                     System.out.println("Дані збережено у файл input.txt");
@@ -47,7 +55,7 @@ public class Main {
                     System.out.println("Роботу програми завершено");
                     break;
                 default:
-                    System.out.println("Некоректний вибір. Оберіть 1, 2, 3, 4 або 5");
+                    System.out.println("Некоректний вибір. Оберіть від 1 до 7");
                     break;
             }
         }
@@ -338,5 +346,119 @@ public class Main {
         } catch (Exception e) {
             System.out.println("Невідома помилка: " + e.getMessage());
         }
+    }
+    private static void updateObjectMenu(Scanner scanner, Store store) {
+        int count = store.getTotalItemsCount();
+        if (count == 0) {
+            System.out.println("Колекція порожня. Модифікація неможлива.");
+            return;
+        }
+        store.printAllWithQuantities();
+        System.out.print("Оберіть номер об'єкта для модифікації (1-" + count + "): ");
+        int index;
+        try {
+            index = Integer.parseInt(scanner.nextLine().trim()) - 1;
+        } catch (NumberFormatException e) {
+            System.out.println("Некоректний номер об'єкта.");
+            return;
+        }
+        if (index < 0 || index >= count) {
+            System.out.println("Об'єкт з таким номером не знайдено.");
+            return;
+        }
+        Clothes existing = store.getClothesAt(index);
+        System.out.println("Оберіть атрибут для зміни:");
+        System.out.println("1. Назва");
+        System.out.println("2. Розмір");
+        System.out.println("3. Ціна");
+        System.out.println("4. Колір");
+        System.out.print("Ваш вибір: ");
+        String attrChoice = scanner.nextLine().trim();
+        String newName = existing.getName();
+        Size newSize = existing.getSize();
+        double newPrice = existing.getPrice();
+        String newColor = existing.getColor();
+        try {
+            if ("1".equals(attrChoice)) {
+                System.out.print("Нова назва: ");
+                newName = scanner.nextLine();
+            } else if ("2".equals(attrChoice)) {
+                System.out.print("Новий розмір (S, M, L, XL, XXL): ");
+                newSize = Size.valueOf(scanner.nextLine().trim().toUpperCase());
+            } else if ("3".equals(attrChoice)) {
+                System.out.print("Нова ціна: ");
+                newPrice = Double.parseDouble(scanner.nextLine().trim());
+            } else if ("4".equals(attrChoice)) {
+                System.out.print("Новий колір: ");
+                newColor = scanner.nextLine();
+            } else {
+                System.out.println("Некоректний вибір атрибута.");
+                return;
+            }
+            Clothes updated = rebuildClothesWithSameType(existing, newName, newSize, newPrice, newColor);
+            boolean ok = store.update(existing, updated);
+            if (ok) {
+                System.out.println("Об'єкт успішно оновлено.");
+            } else {
+                System.out.println("Об'єкт не знайдено в колекції.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Помилка: ціна повинна бути числовим значенням.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Помилка валідації: " + e.getMessage());
+        }
+    }
+    private static void deleteObjectMenu(Scanner scanner, Store store) {
+        int count = store.getTotalItemsCount();
+        if (count == 0) {
+            System.out.println("Колекція порожня. Видалення неможливе.");
+            return;
+        }
+        store.printAllWithQuantities();
+        System.out.print("Оберіть номер об'єкта для видалення (1-" + count + "): ");
+        int index;
+        try {
+            index = Integer.parseInt(scanner.nextLine().trim()) - 1;
+        } catch (NumberFormatException e) {
+            System.out.println("Некоректний номер об'єкта.");
+            return;
+        }
+        if (index < 0 || index >= count) {
+            System.out.println("Об'єкт з таким номером не знайдено.");
+            return;
+        }
+        Clothes target = store.getClothesAt(index);
+        System.out.print("Підтвердити видалення \"" + target.getName() + "\"? (y/n): ");
+        String confirm = scanner.nextLine().trim().toLowerCase();
+        if (!"y".equals(confirm) && !"yes".equals(confirm)) {
+            System.out.println("Видалення скасовано.");
+            return;
+        }
+        boolean removed = store.delete(target);
+        if (removed) {
+            System.out.println("Об'єкт успішно видалено.");
+        } else {
+            System.out.println("Об'єкт не знайдено в колекції.");
+        }
+    }
+    private static Clothes rebuildClothesWithSameType(
+            Clothes source, String name, Size size, double price, String color) {
+        Clothes result;
+        if (source instanceof Jeans) {
+            Jeans jeans = (Jeans) source;
+            result = new Jeans(name, size, price, color, jeans.getFit(), jeans.getWashStyle());
+        } else if (source instanceof Pants) {
+            Pants pants = (Pants) source;
+            result = new Pants(name, size, price, color, pants.getFit());
+        } else if (source instanceof PoloShirt) {
+            PoloShirt polo = (PoloShirt) source;
+            result = new PoloShirt(name, size, price, color, polo.getSleeveType(), polo.getCollarStyle());
+        } else if (source instanceof Shirts) {
+            Shirts shirt = (Shirts) source;
+            result = new Shirts(name, size, price, color, shirt.getSleeveType());
+        } else {
+            throw new IllegalArgumentException("Невідомий тип об'єкта.");
+        }
+        return result;
     }
 }
