@@ -1,3 +1,3 @@
-PANTS|Zara|M|1200.0|Чорний|Slim
-POLOSHIRT|Adidas|L|900.0|Білий|Короткий|Класичний
-POLOSHIRT|adidas S|S|500.0|Сірий|Короткий|Класичний
+PANTS|Zara|M|1200.0|Чорний|Slim|504b0b8d-97aa-4161-af93-9b9c3946c890
+POLOSHIRT|Adidas|L|900.0|Білий|Короткий|Класичний|b046a4ea-d52c-42e8-a5ab-88b03b3114af
+POLOSHIRT|adidas S|S|600.0|Сірий|Короткий|Класичний|9dc84d21-4737-443c-ad20-252420bf7610

@@ -1,3 +1,4 @@
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.UUID;
 public class Store {
@@ -29,6 +30,53 @@ public class Store {
         } else {
             clothesList.add(cl);
             quantities.add(Integer.valueOf(quantity));
+        }
+    }
+    public boolean update(Clothes existingObject, Clothes newObject) {
+        if (existingObject == null || newObject == null || clothesList.isEmpty()) {
+            return false;
+        }
+        UUID targetUuid = existingObject.getUuid();
+        if (targetUuid == null) {
+            return false;
+        }
+        for (int i = 0; i < clothesList.size(); i++) {
+            Clothes current = clothesList.get(i);
+            if (targetUuid.equals(current.getUuid())) {
+                restoreUuid(newObject, current.getUuid());
+                clothesList.set(i, newObject);
+                return true;
+            }
+        }
+        return false;
+    }
+    public boolean delete(Clothes existingObject) {
+        if (existingObject == null || clothesList.isEmpty()) {
+            return false;
+        }
+        UUID targetUuid = existingObject.getUuid();
+        if (targetUuid == null) {
+            return false;
+        }
+        for (int i = 0; i < clothesList.size(); i++) {
+            if (targetUuid.equals(clothesList.get(i).getUuid())) {
+                clothesList.remove(i);
+                quantities.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+    private void restoreUuid(Clothes target, UUID uuid) {
+        if (uuid == null) {
+            return;
+        }
+        try {
+            Field field = Clothes.class.getDeclaredField("uuid");
+            field.setAccessible(true);
+            field.set(target, uuid);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Не вдалося зберегти UUID при оновленні: " + e.getMessage(), e);
         }
     }
     private int findMatchingIndex(Clothes target) {
